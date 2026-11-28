@@ -11,7 +11,7 @@ import tkinter as tk
 from tkinter import ttk
 import playhub_padmap as padmap
 from tkinter import filedialog, messagebox
-from gameup_core import ROOT, EMULATORS, emulator_command, resolve_path
+from playhub_core import ROOT, EMULATORS, emulator_command, resolve_path
 from playhub_status import flatpak_apps, emulator_status
 
 BG='#0c1220'; SIDE='#111d30'; CARD='#18273d'; FIELD='#22344f'; TEXT='#eef4ff'; MUTED='#a4b5ce'; MINT='#5de3c0'

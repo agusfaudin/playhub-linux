@@ -1,7 +1,7 @@
 """Controller integration for PS1 (DuckStation), PS2 (PCSX2), PS3 (RPCS3), RetroArch, PPSSPP, Dolphin, and Cemu."""
 from pathlib import Path
 import json, os, re, shutil, tempfile
-from gameup_core import ROOT, atomic_json, read_json
+from playhub_core import ROOT, atomic_json, read_json
 
 SUPPORTED_SYSTEMS = ('PS1', 'PS2', 'PS3', 'Retro', 'PSP', 'GameCube-Wii', 'WiiU')
 

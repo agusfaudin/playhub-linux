@@ -14,7 +14,7 @@ DEST = Path(__file__).resolve().parent.parent / 'Emulators/DuckStation/duckstati
 
 
 def request(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'GameUP-Ubuntu/1.0'}), timeout=60)
+    return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'PlayHub/1.8.6'}), timeout=60)
 
 
 def main():

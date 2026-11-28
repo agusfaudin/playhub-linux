@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GameUP Ubuntu — native Tk frontend, independent of the Windows WPF binary."""
+"""PlayHub — native Tk frontend for Linux."""
 import argparse
 import json
 import os
@@ -15,16 +15,16 @@ import time
 import webbrowser
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
-from gameup_core import (ROOT, SYSTEMS, EMULATORS, settings, read_json, atomic_json,
+from playhub_core import (ROOT, SYSTEMS, EMULATORS, settings, read_json, atomic_json,
                          resolve_path, scan_roms, scan_pc, scan_steam,
                          installed_flatpaks, emulator_command, build_command)
-from gameup_art import cover_path, download_cover, urls
+from playhub_art import cover_path, download_cover, urls
 import playhub_padmap as padmap
 
 BG, PANEL, TILE, TEXT, MUTED, ACCENT = '#0c1220', '#121d30', '#1b2a42', '#eef4ff', '#94a6c2', '#5de3c0'
 
 
-class GameUP(tk.Tk):
+class PlayHub(tk.Tk):
     def __init__(self, smoke=False):
         super().__init__(className='PlayHub')
         self.title('PlayHub • Game Station')
@@ -958,7 +958,7 @@ def main():
     parser.add_argument('--smoke-test', action='store_true')
     args = parser.parse_args()
     try:
-        app = GameUP(smoke=args.smoke_test)
+        app = PlayHub(smoke=args.smoke_test)
         if args.smoke_test:
             app.games = [{'id': str(i), 'title': 'Sample ' + str(i), 'system': 'PS2', 'emulator': 'PCSX2', 'path': '/tmp/sample.iso'} for i in range(15)]
             app.filter_games()

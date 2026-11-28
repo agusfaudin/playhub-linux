@@ -135,9 +135,9 @@ playhub-linux/
 ├── INSTALL-UBUNTU.sh        # Initial dependency & desktop shortcut installer for Ubuntu/Debian
 ├── START-PLAYHUB.sh         # Main launcher script
 ├── UPDATE-EMULATORS.sh      # Updates installed Flatpak and AppImage emulators
-├── gameup.py                # Main Tkinter GUI application
-├── gameup_art.py            # Multi-layer cover downloader & ISO/SFO icon extractor
-├── gameup_core.py           # Core scanner, command builder, and RetroArch auto-core resolver
+├── playhub.py               # Main Tkinter GUI application
+├── playhub_art.py           # Multi-layer cover downloader & ISO/SFO icon extractor
+├── playhub_core.py          # Core scanner, command builder, and RetroArch auto-core resolver
 ├── playhub_pad_capture.py   # SDL controller input translator
 ├── playhub_padmap.py        # Multi-emulator controller mapping generator
 ├── playhub_settings.py      # Settings UI window

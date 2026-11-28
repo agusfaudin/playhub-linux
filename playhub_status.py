@@ -4,7 +4,7 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
-from gameup_core import EMULATORS, ROOT
+from playhub_core import EMULATORS, ROOT
 
 
 def flatpak_apps():

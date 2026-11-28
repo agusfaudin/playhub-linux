@@ -403,7 +403,7 @@ def download_cover(root, game, opener=urlopen):
     links = urls(game)
     for url in links:
         try:
-            req = Request(url, headers={'User-Agent': 'GameUP-Ubuntu/1.8.6', 'Accept': 'image/*'})
+            req = Request(url, headers={'User-Agent': 'PlayHub/1.8.6', 'Accept': 'image/*'})
             with opener(req, timeout=10) as response:
                 data = response.read(MAX_IMAGE + 1)
             if len(data) > MAX_IMAGE or not (data.startswith(PNG_MAGIC) or data.startswith(b'\xff\xd8\xff')):

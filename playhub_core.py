@@ -1,4 +1,4 @@
-"""GameUP Ubuntu native launcher core. Python standard library only."""
+"""PlayHub native launcher core. Python standard library only."""
 from pathlib import Path
 import copy
 import json

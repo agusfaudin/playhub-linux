@@ -7,12 +7,12 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from gameup_core import DEFAULTS, atomic_json, build_command, emulator_command, scan_roms, scan_steam, settings
+from playhub_core import DEFAULTS, atomic_json, build_command, emulator_command, scan_roms, scan_steam, settings
 
 
 class CoreTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(prefix='gameup space ')
+        self.tmp = tempfile.TemporaryDirectory(prefix='playhub space ')
         self.root = Path(self.tmp.name)
         self.cfg = copy.deepcopy(DEFAULTS)
 
@@ -66,7 +66,7 @@ class CoreTests(unittest.TestCase):
 
     def test_uninstalled_emulator_and_missing_rom(self):
         g = {'system': 'PS2', 'emulator': 'PCSX2', 'path': str(self.file('ROMs/PS2/game.iso'))}
-        with patch('gameup_core.shutil.which', return_value=None):
+        with patch('playhub_core.shutil.which', return_value=None):
             with self.assertRaisesRegex(ValueError, 'is not installed'):
                 build_command(g, self.cfg, self.root, set())
         Path(g['path']).unlink()
