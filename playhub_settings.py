@@ -686,7 +686,7 @@ class SettingsWindow(tk.Toplevel):
         self.text(body,'GitHub • @agusfaudin',10,MUTED,CARD,anchor='w').pack(fill='x')
         self.text(card,'PlayHub Game Station',12,TEXT,CARD,bold=True,anchor='w').pack(fill='x',padx=20,pady=(10,4))
         self.text(card,'Your game library and emulators, all in one place.',10,MUTED,CARD,anchor='w',wraplength=540,justify='left').pack(fill='x',padx=20)
-        self.text(card,'Version 1.8.6  •  Ubuntu Desktop',9,MINT,CARD,anchor='w').pack(fill='x',padx=20,pady=(12,14))
+        self.text(card,'Version 1.8.7  •  Ubuntu Desktop',9,MINT,CARD,anchor='w').pack(fill='x',padx=20,pady=(12,14))
         self.btn(card,'Visit GitHub',lambda:webbrowser.open('https://github.com/agusfaudin/playhub-linux')).pack(anchor='w',padx=20,pady=(0,20))
 
     def refresh_status(self):

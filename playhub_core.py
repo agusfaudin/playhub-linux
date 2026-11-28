@@ -260,7 +260,7 @@ def build_command(game, config, root=ROOT, flatpaks=None):
     return cmd + final_args
 
 
-# --- PlayHub v1.8.6 Auto-Core Resolver & Downloader for RetroArch ---
+# --- PlayHub v1.8.7 Auto-Core Resolver & Downloader for RetroArch ---
 RETRO_CORE_MAP = {
     '.nes': ('fceumm_libretro.so', 'nestopia_libretro.so', 'quicknes_libretro.so'),
     '.fds': ('fceumm_libretro.so', 'nestopia_libretro.so'),
@@ -303,7 +303,7 @@ def retroarch_core_dirs(root=ROOT):
 def download_libretro_core(core_name, root=ROOT):
     import urllib.request as _req, zipfile as _zf, io as _io
     url = f'https://buildbot.libretro.com/nightly/linux/x86_64/latest/{core_name}.zip'
-    req = _req.Request(url, headers={'User-Agent': 'PlayHub/1.8.6'})
+    req = _req.Request(url, headers={'User-Agent': 'PlayHub/1.8.7'})
     with _req.urlopen(req, timeout=45) as resp:
         raw_zip = resp.read()
     with _zf.ZipFile(_io.BytesIO(raw_zip), 'r') as z:

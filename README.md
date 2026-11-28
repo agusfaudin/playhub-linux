@@ -1,6 +1,6 @@
 # PlayHub — Linux Game Station
 
-![Version](https://img.shields.io/badge/version-1.8.6-5de3c0)
+![Version](https://img.shields.io/badge/version-1.8.7-5de3c0)
 ![Platform](https://img.shields.io/badge/platform-Ubuntu%20%7C%20Debian%20x86__64-0c1220)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
@@ -104,6 +104,27 @@ bash START-PLAYHUB.sh
 1. Copy your game files into their respective console subfolder inside `ROMs/` (e.g., `ROMs/PS1/`, `ROMs/PS2/`, `ROMs/Retro/`).
 2. Click **Scan Library** in PlayHub.
 3. PlayHub will automatically attempt to fetch cover art into `Artwork/Covers/<System>/`. You can also manually set or replace a game's cover by right-clicking a game card or placing `<Game Title>.png` / `.jpg` in `Artwork/Covers/<System>/`.
+
+---
+
+## 🔄 Updating PlayHub
+
+Because user files (`ROMs/`, `Emulators/`, `BIOS/`, `Artwork/`, `Data/`, and `Saves/`) are excluded via `.gitignore`, you can safely update PlayHub to the latest version without losing your games, saves, or settings:
+
+```bash
+cd playhub-linux
+git pull origin main
+```
+
+If new system dependencies or desktop shortcut changes were added, run:
+```bash
+python3 Tools/install-desktop.py
+```
+
+To update installed emulators (Flatpak & DuckStation AppImage):
+```bash
+bash UPDATE-EMULATORS.sh
+```
 
 ---
 
