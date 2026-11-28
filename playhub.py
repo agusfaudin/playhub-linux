@@ -148,7 +148,6 @@ class PlayHub(tk.Tk):
             tk.Label(header, image=self.small_icon, bg=BG).pack(side='left', padx=(0, 12))
         self.label(header, 'PLAY', 26).pack(side='left')
         self.label(header, 'HUB', 26, ACCENT).pack(side='left')
-        self.label(header, 'BY SOLUSI PROGRAMMER', 9, MUTED).pack(side='left', padx=15)
         self.button(header, 'Settings', self.preferences).pack(side='right')
         self.button(header, 'ROM Website', lambda: webbrowser.open('https://romsfun.com/roms')).pack(side='right', padx=(8, 0))
         self.button(header, 'Scan Library', self.scan, True).pack(side='right', padx=10)
