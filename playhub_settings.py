@@ -645,20 +645,83 @@ class SettingsWindow(tk.Toplevel):
         return c
 
     def build_help(self,page):
-        self.text(page,'Quick guide',17,bold=True).pack(anchor='w',pady=(3,3))
-        self.text(page,'Four steps to get started.',10,MUTED).pack(anchor='w',pady=(0,12))
-        steps=[('folder','01','Add games','Copy games into the matching console folders.'),
-               ('download','02','Install an emulator','Open Emulators, then select Install.'),
-               ('shield','03','Set up BIOS / firmware','Open the emulator and complete its setup.'),
-               ('controller','04','Start playing','Choose a game from your library and select Play.')]
+        self.text(page,'Quick Start Guide',17,bold=True).pack(anchor='w',pady=(3,3))
+        self.text(page,'Everything you need to set up your library and start playing.',10,MUTED).pack(anchor='w',pady=(0,14))
+
+        steps=[
+            ('folder','01','Add Your Games',
+             'Place ROMs or ISOs inside ROMs/<Console>/ (e.g. ROMs/PS2, ROMs/Retro) or native Linux apps in PCGames/. Then click Scan Library.'),
+            ('download','02','Install Emulators',
+             'Open the Emulator tab in Settings and click Install for the consoles you play. RetroArch cores are auto-downloaded on launch.'),
+            ('shield','03','Configure BIOS & Firmware',
+             'Click Open on an emulator (DuckStation, PCSX2, RPCS3) to point to your BIOS/ or install PS3 firmware before launching games.'),
+            ('controller','04','Map Gamepad & Play',
+             'Visit the Gamepad tab to map your controller once across all emulators. Click ★ on any game card to pin it to Favorites.')
+        ]
         for icon,number,title,desc in steps:
-            card=tk.Frame(page,bg=CARD);card.pack(fill='x',pady=(0,7))
-            self.draw_guide_icon(card,icon).pack(side='left',padx=(14,12),pady=8)
-            self.text(card,number,10,MINT,CARD,bold=True).pack(side='right',padx=18)
+            card=tk.Frame(page,bg=CARD);card.pack(fill='x',pady=(0,8))
+            self.draw_guide_icon(card,icon).pack(side='left',padx=(14,12),pady=10)
+            badge=tk.Label(card,text=f'STEP {number}',bg='#203954',fg=MINT,font=('DejaVu Sans',8,'bold'),padx=8,pady=4)
+            badge.pack(side='right',padx=16)
             body=tk.Frame(card,bg=CARD);body.pack(side='left',fill='both',expand=True,pady=10)
             self.text(body,title,11,TEXT,CARD,bold=True,anchor='w').pack(fill='x')
-            self.text(body,desc,9,MUTED,CARD,anchor='w').pack(fill='x',pady=(4,0))
-        self.text(page,'PS4 and PS5 emulation is experimental; compatibility varies.',9,MUTED,wraplength=580,justify='left').pack(anchor='w',pady=8)
+            self.text(body,desc,9,MUTED,CARD,anchor='w',wraplength=460,justify='left').pack(fill='x',pady=(4,0))
+
+        self.text(page,'CONSOLE FOLDERS & FORMATS',9,MINT,bold=True).pack(anchor='w',pady=(14,6))
+        fmt_card=tk.Frame(page,bg=CARD);fmt_card.pack(fill='x',pady=(0,10))
+        consoles=[
+            ('PS1','ROMs/PS1','.cue / .bin, .chd, .iso, .pbp, .m3u'),
+            ('PS2','ROMs/PS2','.iso, .chd, .cso, .bin, .gz'),
+            ('PS3','ROMs/PS3','.iso, .elf, or PS3_GAME/USRDIR/EBOOT.BIN'),
+            ('PS4 / PS5','ROMs/PS4, PS5','Experimental • .pkg import, .elf, eboot.bin'),
+            ('PSP','ROMs/PSP','.iso, .cso, .pbp, .chd'),
+            ('Nintendo','ROMs/GameCube-Wii, WiiU','.iso, .rvz, .wbfs, .wua, .rpx'),
+            ('Retro','ROMs/Retro','.nes, .sfc, .smc, .gba, .gb, .gbc, .md, .zip'),
+            ('PC / Steam','PCGames/ & Steam','.AppImage, .sh, or auto-detected Steam'),
+        ]
+        for i,(sys_name,folder,exts) in enumerate(consoles):
+            row=tk.Frame(fmt_card,bg=CARD);row.pack(fill='x',padx=14,pady=(8 if i==0 else 3,8 if i==len(consoles)-1 else 3))
+            self.text(row,sys_name,9,TEXT,CARD,bold=True,width=12,anchor='w').pack(side='left')
+            self.text(row,folder,9,MINT,CARD,width=22,anchor='w').pack(side='left')
+            self.text(row,exts,9,MUTED,CARD,anchor='w').pack(side='left',fill='x',expand=True)
+
+        self.text(page,'SHORTCUTS & TIPS',9,MINT,bold=True).pack(anchor='w',pady=(10,6))
+        tips_card=tk.Frame(page,bg=CARD);tips_card.pack(fill='x',pady=(0,10))
+        tips=[
+            '• Keyboard: Arrow keys navigate cards, Enter launches selected game, F11 toggles Fullscreen, Esc exits Fullscreen.',
+            '• Mouse: Single-click selects, Double-click launches, click ☆/★ at the top-right of any card to toggle Favorites.',
+            '• Cover Art: Missing covers are fetched automatically; right-click or drop custom images into Artwork/Covers/<System>/.',
+            '• Troubleshooting: Run bash CHECK-SYSTEM.sh or inspect Data/logs/last-launch.log if an emulator fails to start.'
+        ]
+        for i,tip in enumerate(tips):
+            self.text(tips_card,tip,9,MUTED,CARD,anchor='w',wraplength=640,justify='left').pack(fill='x',padx=14,pady=(10 if i==0 else 2,10 if i==len(tips)-1 else 2))
+
+    def show_avatar_popup(self, avatar_path):
+        win=tk.Toplevel(self,class_='Playhub')
+        win.title('agusfaudin — Developer Profile')
+        win.configure(bg=BG)
+        win.transient(self)
+        win.grab_set()
+        win.resizable(False,False)
+        photo=None
+        try:
+            from PIL import Image, ImageTk
+            with Image.open(avatar_path) as im:
+                im=im.convert('RGB').resize((360,360),Image.Resampling.LANCZOS)
+                photo=ImageTk.PhotoImage(im)
+        except Exception:
+            win.destroy()
+            return
+        box=tk.Frame(win,bg=CARD,padx=18,pady=18)
+        box.pack(padx=16,pady=16)
+        lbl=tk.Label(box,image=photo,bg=CARD,bd=0,highlightthickness=2,highlightbackground=MINT,cursor='hand2')
+        lbl.image=photo
+        lbl.pack()
+        self.text(box,'agusfaudin',14,TEXT,CARD,bold=True).pack(pady=(12,2))
+        self.text(box,'PlayHub Developer  •  @agusfaudin',9,MUTED,CARD).pack(pady=(0,12))
+        self.btn(box,'Close',win.destroy,True).pack()
+        lbl.bind('<Button-1>',lambda _e:win.destroy())
+        win.bind('<Escape>',lambda _e:win.destroy())
 
     def build_about(self,page):
         self.text(page,'About Developer',17,bold=True).pack(anchor='w',pady=(3,3))
@@ -676,7 +739,8 @@ class SettingsWindow(tk.Toplevel):
             except Exception:
                 self.about_avatar=None
         if self.about_avatar is not None:
-            mark=tk.Label(head,image=self.about_avatar,bg=CARD,bd=0,highlightthickness=2,highlightbackground=MINT)
+            mark=tk.Label(head,image=self.about_avatar,bg=CARD,bd=0,highlightthickness=2,highlightbackground=MINT,cursor='hand2')
+            mark.bind('<Button-1>',lambda _e,p=avatar_path:self.show_avatar_popup(p))
         else:
             mark=tk.Label(head,text='AF',bg='#254660',fg=MINT,font=('DejaVu Sans',20,'bold'),width=3,height=2)
         mark.pack(side='left',padx=(0,16))

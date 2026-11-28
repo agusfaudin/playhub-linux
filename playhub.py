@@ -477,7 +477,7 @@ class PlayHub(tk.Tk):
     def render(self):
         for widget in self.cards.winfo_children():
             widget.destroy()
-        self.card_widgets, self.photos = [], []
+        self.card_widgets, self.photos, self.fav_buttons = [], [], {}
         self.heading.configure(text=self.category)
         self.total_label.configure(text=str(len(self.games)))
         for category, button in self.nav_buttons.items():
@@ -521,6 +521,7 @@ class PlayHub(tk.Tk):
             fav_btn.lift()
             fav_btn.bind('<Button-1>', lambda e, i=idx, gid=game['id']: self.toggle_card_favorite(i, gid))
             self.bind_wheel(fav_btn, self.cards_canvas)
+            self.fav_buttons[game['id']] = fav_btn
             for w in (frame, art, title, sub):
                 w.bind('<Button-1>', lambda e, i=idx: self.card_mouse_action(self.select, i))
                 w.bind('<Double-Button-1>', lambda e, i=idx: self.card_mouse_action(self.select_launch, i))
@@ -614,7 +615,14 @@ class PlayHub(tk.Tk):
             return False
 
     def toggle_card_favorite(self, index, gid):
-        self.selected = index
+        if self.selected != index:
+            old_pos = self.selected - self.page * self.page_size
+            new_pos = index - self.page * self.page_size
+            if 0 <= old_pos < len(self.card_widgets):
+                self.card_widgets[old_pos].configure(highlightbackground=TILE, highlightcolor=TILE)
+            if 0 <= new_pos < len(self.card_widgets):
+                self.card_widgets[new_pos].configure(highlightbackground=ACCENT, highlightcolor=ACCENT)
+            self.selected = index
         self.favorite(gid)
         return 'break'
 
@@ -624,9 +632,19 @@ class PlayHub(tk.Tk):
                 return
             gid = self.visible[self.selected]['id']
         favorites = self.state_data['favorites']
-        favorites.remove(gid) if gid in favorites else favorites.append(gid)
+        if gid in favorites:
+            favorites.remove(gid)
+            is_fav = False
+        else:
+            favorites.append(gid)
+            is_fav = True
         self.persist()
-        self.filter_games() if self.category == 'Favorites' else self.render()
+        if self.category == 'Favorites':
+            self.filter_games()
+        else:
+            btn = self.fav_buttons.get(gid)
+            if btn is not None and btn.winfo_exists():
+                btn.configure(text='★' if is_fav else '☆', fg='#ffd166' if is_fav else MUTED)
 
     def launch_selected(self):
         if not self.visible or self.session:
