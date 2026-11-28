@@ -665,16 +665,29 @@ class SettingsWindow(tk.Toplevel):
         self.text(page,'Meet the developer behind PlayHub.',10,MUTED).pack(anchor='w',pady=(0,16))
         card=tk.Frame(page,bg=CARD);card.pack(fill='x')
         head=tk.Frame(card,bg=CARD);head.pack(fill='x',padx=20,pady=(22,10))
-        mark=tk.Label(head,text='SP',bg='#254660',fg=MINT,font=('DejaVu Sans',20,'bold'),width=3,height=2)
+        self.about_avatar=None
+        avatar_path=ROOT/'Assets/developer-avatar.jpg'
+        if avatar_path.is_file():
+            try:
+                from PIL import Image, ImageTk
+                with Image.open(avatar_path) as im:
+                    im=im.convert('RGB').resize((84,84),Image.Resampling.LANCZOS)
+                    self.about_avatar=ImageTk.PhotoImage(im)
+            except Exception:
+                self.about_avatar=None
+        if self.about_avatar is not None:
+            mark=tk.Label(head,image=self.about_avatar,bg=CARD,bd=0,highlightthickness=2,highlightbackground=MINT)
+        else:
+            mark=tk.Label(head,text='AF',bg='#254660',fg=MINT,font=('DejaVu Sans',20,'bold'),width=3,height=2)
         mark.pack(side='left',padx=(0,16))
         body=tk.Frame(head,bg=CARD);body.pack(side='left',fill='x',expand=True)
         self.text(body,'DEVELOPED BY',9,MINT,CARD,bold=True,anchor='w').pack(fill='x')
-        self.text(body,'Solusi Programmer',17,TEXT,CARD,bold=True,anchor='w').pack(fill='x',pady=(4,1))
-        self.text(body,'PT Solusi Dari Programmer',10,MUTED,CARD,anchor='w').pack(fill='x')
+        self.text(body,'agusfaudin',17,TEXT,CARD,bold=True,anchor='w').pack(fill='x',pady=(4,1))
+        self.text(body,'GitHub • @agusfaudin',10,MUTED,CARD,anchor='w').pack(fill='x')
         self.text(card,'PlayHub Game Station',12,TEXT,CARD,bold=True,anchor='w').pack(fill='x',padx=20,pady=(10,4))
         self.text(card,'Your game library and emulators, all in one place.',10,MUTED,CARD,anchor='w',wraplength=540,justify='left').pack(fill='x',padx=20)
         self.text(card,'Version 1.8.6  •  Ubuntu Desktop',9,MINT,CARD,anchor='w').pack(fill='x',padx=20,pady=(12,14))
-        self.btn(card,'Visit Website',lambda:webbrowser.open('https://solusiprogrammer.com')).pack(anchor='w',padx=20,pady=(0,20))
+        self.btn(card,'Visit GitHub',lambda:webbrowser.open('https://github.com/agusfaudin/playhub-linux')).pack(anchor='w',padx=20,pady=(0,20))
 
     def refresh_status(self):
         if self.status_busy:return

@@ -23,7 +23,7 @@ def install(previous_root=None):
         if candidate.exists():raise RuntimeError(f'Shortcut belongs to another application: {candidate}')
         targets=[candidate]
     content=('[Desktop Entry]\nVersion=1.0\nType=Application\nName=PlayHub\n'
-             'Comment=PlayHub Game Station by Solusi Programmer\n'
+             'Comment=PlayHub Game Station by agusfaudin\n'
              'Exec=/bin/bash '+current+'\n'
              'Icon='+str(root/'Assets/playhub-icon.png')+'\nStartupWMClass=Playhub\nTerminal=false\nCategories=Game;\n')
     for target in targets:

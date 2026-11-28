@@ -511,12 +511,17 @@ class PlayHub(tk.Tk):
                 waiting = (game['system'], game['title']) in self.cover_pending
                 art = self.label(frame, game['system'].upper() + ('\nFinding cover…' if waiting else ''), 14, ACCENT, TILE)
                 art.pack(pady=(15, 10))
-            fav = '★ ' if game['id'] in self.state_data['favorites'] else ''
-            title = self.label(frame, fav + game['title'], 10, TEXT, TILE, wraplength=175)
+            is_fav = game['id'] in self.state_data['favorites']
+            title = self.label(frame, game['title'], 10, TEXT, TILE, wraplength=175)
             title.pack(fill='x', padx=8)
             frame.bind('<Configure>', lambda event, label=title: label.configure(wraplength=max(60, event.width - 25)))
             sub = self.label(frame, {'PS1': 'PS1', 'PS2': 'PS2', 'PS3': 'PS3', 'PS4': 'PS4', 'PS5': 'PS5', 'PSP': 'PSP', 'WiiU': 'Wii U', 'GameCube-Wii': 'Wii / GameCube', 'Retro': 'Retro', 'Switch': 'Switch', 'Steam': 'PC / Steam', 'PC': 'PC'}.get(game.get('system', ''), game.get('system', '')) or game['system'], 8, MUTED, TILE)
             sub.pack(pady=(5, 8))
+            fav_btn = tk.Label(frame, text='★' if is_fav else '☆', bg=TILE, fg='#ffd166' if is_fav else MUTED, font=('DejaVu Sans', 13, 'bold'), cursor='hand2', padx=4, pady=1)
+            fav_btn.place(relx=1.0, rely=0.0, anchor='ne', x=-6, y=5)
+            fav_btn.lift()
+            fav_btn.bind('<Button-1>', lambda e, i=idx, gid=game['id']: self.toggle_card_favorite(i, gid))
+            self.bind_wheel(fav_btn, self.cards_canvas)
             for w in (frame, art, title, sub):
                 w.bind('<Button-1>', lambda e, i=idx: self.card_mouse_action(self.select, i))
                 w.bind('<Double-Button-1>', lambda e, i=idx: self.card_mouse_action(self.select_launch, i))
@@ -609,10 +614,16 @@ class PlayHub(tk.Tk):
             messagebox.showerror('Could not save', f'{exc}\nMove the app to a writable folder, such as ~/Games.', parent=self)
             return False
 
-    def favorite(self):
-        if not self.visible:
-            return
-        gid = self.visible[self.selected]['id']
+    def toggle_card_favorite(self, index, gid):
+        self.selected = index
+        self.favorite(gid)
+        return 'break'
+
+    def favorite(self, gid=None):
+        if gid is None:
+            if not self.visible:
+                return
+            gid = self.visible[self.selected]['id']
         favorites = self.state_data['favorites']
         favorites.remove(gid) if gid in favorites else favorites.append(gid)
         self.persist()
